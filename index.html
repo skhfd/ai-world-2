@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <title>AI WORLD · 开放世界模拟器</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">YOUR UNIVERSE · YOUR RULES</div>
+        <h1>AI <span>WORLD</span></h1>
+      </div>
+      <button id="refreshBtn" class="icon-btn" aria-label="刷新">↻</button>
+    </header>
+
+    <main>
+      <section id="worldsView" class="view active">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MULTIVERSE</p>
+            <h2>我的世界</h2>
+            <p class="muted">创建世界，决定规则，开始生活。</p>
+          </div>
+          <button id="newWorldBtn" class="primary-btn">＋ 创建世界</button>
+        </div>
+        <div id="worldList" class="world-grid">
+          <div class="empty-state">正在读取世界……</div>
+        </div>
+      </section>
+
+      <section id="exploreView" class="view">
+        <div class="world-toolbar">
+          <button id="backWorldsBtn" class="text-btn">← 所有世界</button>
+          <span id="worldStatus" class="status-pill">世界已载入</span>
+        </div>
+        <div class="scene-card">
+          <div id="sceneArt" class="scene-art">
+            <div class="art-label">WORLD SCENE</div>
+            <div class="art-placeholder">场景图片将在图片生成模块接入后显示</div>
+          </div>
+          <div class="scene-info">
+            <div>
+              <p id="sceneWorldName" class="eyebrow">CURRENT WORLD</p>
+              <h2 id="sceneTitle">尚未进入世界</h2>
+            </div>
+            <div class="scene-meta">
+              <span id="sceneTime">时间未设定</span>
+              <span id="sceneLocation">地点未设定</span>
+            </div>
+          </div>
+          <p id="sceneDescription" class="scene-description">选择一个世界，开始你的故事。</p>
+        </div>
+
+        <div class="action-panel">
+          <label for="actionInput">你接下来要做什么？</label>
+          <textarea id="actionInput" rows="3" placeholder="自由描述你的行动、想法或对世界规则的修改……"></textarea>
+          <div class="action-footer">
+            <span class="muted tiny">支持自然语言行动，不限于预设选项</span>
+            <button id="actBtn" class="primary-btn">执行行动 →</button>
+          </div>
+        </div>
+
+        <div class="two-column">
+          <section class="panel">
+            <div class="panel-title"><h3>附近人物</h3><span id="npcCount" class="count">0</span></div>
+            <div id="npcList" class="compact-list"><p class="muted">这里还没有人物。</p></div>
+          </section>
+          <section class="panel">
+            <div class="panel-title"><h3>最近事件</h3></div>
+            <div id="eventList" class="compact-list"><p class="muted">暂无事件。</p></div>
+          </section>
+        </div>
+        <section class="panel memory-panel">
+          <div class="panel-title"><h3>世界记忆</h3><span class="muted tiny">重要经历会保存在这里</span></div>
+          <div id="memoryList" class="compact-list"><p class="muted">暂无记忆。</p></div>
+        </section>
+      </section>
+
+      <section id="peopleView" class="view">
+        <div class="section-heading">
+          <div><p class="eyebrow">CHARACTERS</p><h2>人物档案</h2><p class="muted">查看当前世界中已建立的人物。</p></div>
+        </div>
+        <div id="peopleList" class="world-grid"><div class="empty-state">请先进入一个世界。</div></div>
+      </section>
+
+      <section id="rulesView" class="view">
+        <div class="section-heading">
+          <div><p class="eyebrow">WORLD BUILDER</p><h2>世界规则</h2><p class="muted">定义这个世界如何运转。</p></div>
+        </div>
+        <div class="panel">
+          <label for="rulesInput">世界规则 / 背景设定</label>
+          <textarea id="rulesInput" rows="9" placeholder="例如：这是一个现代现实主义都市世界。人物有独立生活，不会无条件服从玩家；经济、交通和社会规则遵循现实逻辑……"></textarea>
+          <button id="saveRulesBtn" class="primary-btn full">保存世界规则</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="worldsView"><span>◈</span>世界</button>
+      <button class="nav-item" data-view="exploreView"><span>⌖</span>探索</button>
+      <button class="nav-item" data-view="peopleView"><span>♙</span>人物</button>
+      <button class="nav-item" data-view="rulesView"><span>⚙</span>规则</button>
+    </nav>
+  </div>
+
+  <dialog id="worldDialog">
+    <form method="dialog" id="worldForm">
+      <div class="dialog-head"><div><p class="eyebrow">CREATE A WORLD</p><h2>创造新世界</h2></div><button class="icon-btn" value="cancel" aria-label="关闭">×</button></div>
+      <label for="worldName">世界名称</label>
+      <input id="worldName" maxlength="60" required placeholder="例如：上海都市生活">
+      <label for="worldGenre">世界类型</label>
+      <select id="worldGenre">
+        <option>现代都市</option><option>奇幻冒险</option><option>未来科幻</option><option>历史架空</option><option>校园生活</option><option>自定义</option>
+      </select>
+      <label for="worldDescription">世界背景</label>
+      <textarea id="worldDescription" rows="4" placeholder="描述时代、地点、社会环境和你想体验的内容。"></textarea>
+      <label for="worldRules">特殊规则（可选）</label>
+      <textarea id="worldRules" rows="3" placeholder="这个世界有哪些特别规则？"></textarea>
+      <button id="createWorldSubmit" class="primary-btn full" value="default">创建并进入世界</button>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
